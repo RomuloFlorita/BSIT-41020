@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archon Nell Incorporated - Citizen Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Inter:wght@300;400;500;600&family=Archivo+Black&family=Playfair+Display:wght@500;700;900&family=Roboto+Slab:wght@400;600;800;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-header">
+            <div class="header-left">
+                <div class="logo-section">
+                    <div class="logo-icon archon-logo-icon">
+                        <svg viewBox="0 0 100 100" class="archon-svg">
+                            <defs>
+                                <linearGradient id="orbit1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#3b82f6"/>
+                                    <stop offset="100%" style="stop-color:#8b5cf6"/>
+                                </linearGradient>
+                                <linearGradient id="orbit2" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#f59e0b"/>
+                                    <stop offset="50%" style="stop-color:#ef4444"/>
+                                    <stop offset="100%" style="stop-color:#a855f7"/>
+                                </linearGradient>
+                                <linearGradient id="orbit3" x1="50%" y1="0%" x2="50%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#eab308"/>
+                                    <stop offset="100%" style="stop-color:#f97316"/>
+                                </linearGradient>
+                                <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" style="stop-color:#fde68a"/>
+                                    <stop offset="100%" style="stop-color:#fbbf24"/>
+                                </radialGradient>
+                            </defs>
+                            <ellipse cx="50" cy="50" rx="44" ry="18" fill="none" stroke="url(#orbit1)" stroke-width="2.5" transform="rotate(30 50 50)"/>
+                            <ellipse cx="50" cy="50" rx="44" ry="18" fill="none" stroke="url(#orbit2)" stroke-width="2.5" transform="rotate(-30 50 50)"/>
+                            <ellipse cx="50" cy="50" rx="40" ry="20" fill="none" stroke="url(#orbit3)" stroke-width="2.5" transform="rotate(90 50 50)"/>
+                            <ellipse cx="50" cy="50" rx="20" ry="14" fill="url(#centerGlow)"/>
+                            <text x="50" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#22c55e" style="letter-spacing:0.5px">ANI</text>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="company-name archon-company-name">
+                            <span class="archon-main-name">Archon Nell</span>
+                            <span class="archon-incorporated">INCORPORATED</span>
+                        </span>
+                        <span class="company-sub archon-tagline">Partner <span class="tag-dot">○</span> Innovator <span class="tag-dot">○</span> Solutions Provider</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-info-group">
+                    <div class="header-info-item">
+                        <i class="ri-calendar-line"></i>
+                        <span id="currentDateTime">Mon, Jul 27, 2026, 12:43:02 PM</span>
+                    </div>
+                    <div class="header-info-item">
+                        <i class="ri-hourglass-line"></i>
+                        <span id="timerDisplay">30:00</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="header-icon-btn" id="themeToggle" title="Toggle Theme">
+                        <i class="ri-moon-line"></i>
+                    </button>
+                    <button class="header-icon-btn notification-btn" title="Notifications">
+                        <i class="ri-notification-3-line"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                </div>
+                <div class="header-user-profile">
+                    <div class="user-avatar-sm">JS</div>
+                    <span class="user-profile-label">USER PROFILE</span>
+                </div>
+            </div>
+        </header>
+        <div class="layout-body">
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-mini-logo" title="Archon Nell Incorporated">
+                    <svg viewBox="0 0 100 100" class="archon-svg">
+                        <defs>
+                            <linearGradient id="orbit1mini" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                            <linearGradient id="orbit2mini" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#f59e0b"/>
+                                <stop offset="50%" style="stop-color:#ef4444"/>
+                                <stop offset="100%" style="stop-color:#a855f7"/>
+                            </linearGradient>
+                            <linearGradient id="orbit3mini" x1="50%" y1="0%" x2="50%" y2="100%">
+                                <stop offset="0%" style="stop-color:#eab308"/>
+                                <stop offset="100%" style="stop-color:#f97316"/>
+                            </linearGradient>
+                            <radialGradient id="centerGlowmini" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:#fde68a"/>
+                                <stop offset="100%" style="stop-color:#fbbf24"/>
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="50" cy="50" rx="44" ry="18" fill="none" stroke="url(#orbit1mini)" stroke-width="3" transform="rotate(30 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="44" ry="18" fill="none" stroke="url(#orbit2mini)" stroke-width="3" transform="rotate(-30 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="40" ry="20" fill="none" stroke="url(#orbit3mini)" stroke-width="3" transform="rotate(90 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="20" ry="14" fill="url(#centerGlowmini)"/>
+                        <text x="50" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#22c55e" style="letter-spacing:0.5px">ANI</text>
+                    </svg>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+                    <i class="ri-arrow-left-s-line"></i>
+                </button>
+                <nav class="sidebar-nav" id="sidebarNav">
+                    <div class="nav-section">
+                        <a href="#" class="nav-item active" data-page="dashboard">
+                            <i class="ri-layout-grid-line"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="applicant-management">
+                            <i class="ri-group-line"></i>
+                            <span>Applicants</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="recruitment-management">
+                            <i class="ri-briefcase-4-line"></i>
+                            <span>Recruitment</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="new-hire-onboarding">
+                            <i class="ri-user-add-line"></i>
+                            <span>Onboarding</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="employee-directory">
+                            <i class="ri-community-line"></i>
+                            <span>Human Capital</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="employee-self-service">
+                            <i class="ri-time-line"></i>
+                            <span>ESS Portal</span>
+                        </a>
+                        <a href="#" class="nav-item" data-page="employee-records">
+                            <i class="ri-folder-3-line"></i>
+                            <span>Records</span>
+                        </a>
+                    </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <a href="#" class="nav-item logout-item">
+                        <i class="ri-logout-box-r-line"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </aside>
+            <main class="main-content">
+                <div class="content-area" id="contentArea">
+                    <!-- ==================== DASHBOARD OVERVIEW ==================== -->
+                    <div class="page active" id="page-dashboard">
+                        <div class="page-header">
+                            <h1 class="page-title-lg">Dashboard Overview</h1>
+                            
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+                                    <i class="ri-user-search-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">156</div>
+                                    <div class="stat-label">Total Applicants</div>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="ri-arrow-up-line"></i> 12%
+                                </div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                    <i class="ri-briefcase-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">24</div>
+                                    <div class="stat-label">Active Jobs</div>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="ri-arrow-up-line"></i> 5%
+                                </div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                    <i class="ri-user-add-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">18</div>
+                                    <div class="stat-label">Onboarding Now</div>
+                                </div>
+                                <div class="stat-change negative">
+                                    <i class="ri-arrow-down-line"></i> 3%
+                                </div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                                    <i class="ri-team-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">342</div>
+                                    <div class="stat-label">Total Employees</div>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="ri-arrow-up-line"></i> 8%
+                                </div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">
+                                    <i class="ri-id-card-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">1,284</div>
+                                    <div class="stat-label">Registered Citizens</div>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="ri-arrow-up-line"></i> 24%
+                                </div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                                    <i class="ri-award-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">86</div>
+                                    <div class="stat-label">Active Scholars</div>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="ri-arrow-up-line"></i> 15%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Recruitment Trend</h3>
+                                        <p class="card-subtitle">Monthly applicants and hires</p>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline">Export</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <div class="chart-bars" id="recruitmentChart">
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">72</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #60a5fa, #2563eb);" data-height="60" data-month="Jan"></div>
+                                                <span class="chart-label">Jan</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">96</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #34d399, #10b981);" data-height="80" data-month="Feb"></div>
+                                                <span class="chart-label">Feb</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">54</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #fbbf24, #f59e0b);" data-height="45" data-month="Mar"></div>
+                                                <span class="chart-label">Mar</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">108</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #a78bfa, #8b5cf6);" data-height="90" data-month="Apr"></div>
+                                                <span class="chart-label">Apr</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">84</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #f472b6, #ec4899);" data-height="70" data-month="May"></div>
+                                                <span class="chart-label">May</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">120</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #22d3ee, #06b6d4);" data-height="100" data-month="Jun"></div>
+                                                <span class="chart-label">Jun</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Department Distribution</h3>
+                                        <p class="card-subtitle">Employee distribution per department</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="donut-chart" id="donutChart">
+                                        <div class="donut-segment"></div>
+                                        <div class="donut-center">
+                                            <div class="donut-center-value">342</div>
+                                            <div class="donut-center-label">Total</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #2563eb;"></span>
+                                            <span class="legend-label">Engineering 40%</span>
+                                            <span class="legend-count">137</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #10b981;"></span>
+                                            <span class="legend-label">Product 25%</span>
+                                            <span class="legend-count">86</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #f59e0b;"></span>
+                                            <span class="legend-label">Design 20%</span>
+                                            <span class="legend-count">68</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #8b5cf6;"></span>
+                                            <span class="legend-label">Marketing 15%</span>
+                                            <span class="legend-count">51</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cards-grid">
+                            <div class="card hover-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Recent Applicants</h3>
+                                    <button class="btn btn-sm btn-outline">View All</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="recent-list">
+                                        <div class="recent-item hover-item">
+                                            <div class="item-avatar" style="background: #dbeafe;">
+                                                <i class="ri-user-line" style="color: #2563eb;"></i>
+                                            </div>
+                                            <div class="item-content">
+                                                <div class="item-title">Alice Smith</div>
+                                                <div class="item-subtitle">Senior Frontend Developer</div>
+                                                <div class="item-meta"><i class="ri-time-line"></i> 2 days ago</div>
+                                            </div>
+                                            <span class="badge badge-info">New</span>
+                                        </div>
+                                        <div class="recent-item hover-item">
+                                            <div class="item-avatar" style="background: #d1fae5;">
+                                                <i class="ri-user-line" style="color: #10b981;"></i>
+                                            </div>
+                                            <div class="item-content">
+                                                <div class="item-title">Bob Johnson</div>
+                                                <div class="item-subtitle">Product Manager</div>
+                                                <div class="item-meta"><i class="ri-time-line"></i> 3 days ago</div>
+                                            </div>
+                                            <span class="badge badge-warning">Interview</span>
+                                        </div>
+                                        <div class="recent-item hover-item">
+                                            <div class="item-avatar" style="background: #fef3c7;">
+                                                <i class="ri-user-line" style="color: #f59e0b;"></i>
+                                            </div>
+                                            <div class="item-content">
+                                                <div class="item-title">Carol Williams</div>
+                                                <div class="item-subtitle">UX Designer</div>
+                                                <div class="item-meta"><i class="ri-time-line"></i> 5 days ago</div>
+                                            </div>
+                                            <span class="badge badge-success">Hired</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card hover-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Onboarding Progress</h3>
+                                    <button class="btn btn-sm btn-outline">View All</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="onboarding-list">
+                                        <div class="onboarding-item hover-item">
+                                            <div class="onboarding-info">
+                                                <div class="onboarding-name">David Brown</div>
+                                                <div class="onboarding-role">Backend Engineer</div>
+                                                <div class="onboarding-meta"><i class="ri-calendar-line"></i> Starts Feb 1</div>
+                                            </div>
+                                            <div class="progress-container">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill animated-progress" style="width: 0%;" data-width="75"></div>
+                                                </div>
+                                                <span class="progress-text">75%</span>
+                                            </div>
+                                        </div>
+                                        <div class="onboarding-item hover-item">
+                                            <div class="onboarding-info">
+                                                <div class="onboarding-name">Eva Martinez</div>
+                                                <div class="onboarding-role">Marketing Specialist</div>
+                                                <div class="onboarding-meta"><i class="ri-calendar-line"></i> Starts Feb 5</div>
+                                            </div>
+                                            <div class="progress-container">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill animated-progress" style="width: 0%;" data-width="45"></div>
+                                                </div>
+                                                <span class="progress-text">45%</span>
+                                            </div>
+                                        </div>
+                                        <div class="onboarding-item hover-item">
+                                            <div class="onboarding-info">
+                                                <div class="onboarding-name">Frank Lee</div>
+                                                <div class="onboarding-role">Data Analyst</div>
+                                                <div class="onboarding-meta"><i class="ri-calendar-line"></i> Starts Feb 10</div>
+                                            </div>
+                                            <div class="progress-container">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill animated-progress" style="width: 0%;" data-width="20"></div>
+                                                </div>
+                                                <span class="progress-text">20%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== APPLICANT MANAGEMENT ==================== -->
+                    <div class="page" id="page-applicant-management">
+                        <div class="page-header">
+                            <div>
+                                <h1 class="page-title-lg">Applicant Management</h1>
+                                <p class="page-subtitle">Track, filter, and manage all job applicants</p>
+                            </div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">
+                                    <i class="ri-inbox-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">35</div>
+                                    <div class="stat-label">New Applicants</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 22%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+                                    <i class="ri-file-list-3-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">28</div>
+                                    <div class="stat-label">Under Review</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 8%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #a78bfa, #8b5cf6);">
+                                    <i class="ri-calendar-event-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">15</div>
+                                    <div class="stat-label">Scheduled Interview</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 18%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #34d399, #10b981);">
+                                    <i class="ri-checkbox-circle-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-label">Hired</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 10%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #f87171, #ef4444);">
+                                    <i class="ri-close-circle-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">22</div>
+                                    <div class="stat-label">Rejected</div>
+                                </div>
+                                <div class="stat-change negative"><i class="ri-arrow-down-line"></i> 5%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #22d3ee, #06b6d4);">
+                                    <i class="ri-send-plane-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Offers Sent</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 33%</div>
+                            </div>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Applicant Status Distribution</h3>
+                                        <p class="card-subtitle">Breakdown of pipeline stages</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="status-chart-container" id="applicantStatusChart">
+                                        <div class="status-bar" data-status="new" data-count="35" data-color="#60a5fa">
+                                            <div class="status-bar-label">New</div>
+                                            <div class="status-bar-fill">
+                                                <div class="status-bar-fill-inner" style="width: 0%;"></div>
+                                            </div>
+                                            <div class="status-bar-count">35</div>
+                                        </div>
+                                        <div class="status-bar" data-status="reviewing" data-count="28" data-color="#fbbf24">
+                                            <div class="status-bar-label">Reviewing</div>
+                                            <div class="status-bar-fill">
+                                                <div class="status-bar-fill-inner" style="width: 0%;"></div>
+                                            </div>
+                                            <div class="status-bar-count">28</div>
+                                        </div>
+                                        <div class="status-bar" data-status="interview" data-count="15" data-color="#a78bfa">
+                                            <div class="status-bar-label">Interview</div>
+                                            <div class="status-bar-fill">
+                                                <div class="status-bar-fill-inner" style="width: 0%;"></div>
+                                            </div>
+                                            <div class="status-bar-count">15</div>
+                                        </div>
+                                        <div class="status-bar" data-status="offer" data-count="8" data-color="#22d3ee">
+                                            <div class="status-bar-label">Offer</div>
+                                            <div class="status-bar-fill">
+                                                <div class="status-bar-fill-inner" style="width: 0%;"></div>
+                                            </div>
+                                            <div class="status-bar-count">8</div>
+                                        </div>
+                                        <div class="status-bar" data-status="hired" data-count="12" data-color="#34d399">
+                                            <div class="status-bar-label">Hired</div>
+                                            <div class="status-bar-fill">
+                                                <div class="status-bar-fill-inner" style="width: 0%;"></div>
+                                            </div>
+                                            <div class="status-bar-count">12</div>
+                                        </div>
+                                        <div class="status-bar" data-status="rejected" data-count="22" data-color="#f87171">
+                                            <div class="status-bar-label">Rejected</div>
+                                            <div class="status-bar-fill">
+                                                <div class="status-bar-fill-inner" style="width: 0%;"></div>
+                                            </div>
+                                            <div class="status-bar-count">22</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Applicants by Department</h3>
+                                        <p class="card-subtitle">Where candidates are applying</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="donut-chart" id="applicantDeptChart">
+                                        <div class="donut-segment"></div>
+                                        <div class="donut-center">
+                                            <div class="donut-center-value">120</div>
+                                            <div class="donut-center-label">Applicants</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #2563eb;"></span>
+                                            <span class="legend-label">Engineering 35%</span>
+                                            <span class="legend-count">42</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #10b981;"></span>
+                                            <span class="legend-label">Product 25%</span>
+                                            <span class="legend-count">30</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #f59e0b;"></span>
+                                            <span class="legend-label">Design 20%</span>
+                                            <span class="legend-count">24</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #8b5cf6;"></span>
+                                            <span class="legend-label">Marketing 20%</span>
+                                            <span class="legend-count">24</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="page-toolbar">
+                            <div class="toolbar-left">
+                                <div class="search-box">
+                                    <i class="ri-search-line"></i>
+                                    <input type="text" placeholder="Search applicants...">
+                                </div>
+                                <select class="form-select">
+                                    <option>All Status</option>
+                                    <option>New</option>
+                                    <option>Reviewing</option>
+                                    <option>Interview</option>
+                                    <option>Offer</option>
+                                    <option>Hired</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary"><i class="ri-add-line"></i> Add Applicant</button>
+                        </div>
+                        <div class="card hover-card">
+                            <div class="card-body no-padding">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Position</th>
+                                            <th>Email</th>
+                                            <th>Status</th>
+                                            <th>Applied Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #dbeafe;">
+                                                        <i class="ri-user-line" style="color: #2563eb;"></i>
+                                                    </div>
+                                                    <span>Alice Smith</span>
+                                                </div>
+                                            </td>
+                                            <td>Senior Frontend Developer</td>
+                                            <td>alice@example.com</td>
+                                            <td><span class="badge badge-info">New</span></td>
+                                            <td>2024-01-15</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-edit-line"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #d1fae5;">
+                                                        <i class="ri-user-line" style="color: #10b981;"></i>
+                                                    </div>
+                                                    <span>Bob Johnson</span>
+                                                </div>
+                                            </td>
+                                            <td>Product Manager</td>
+                                            <td>bob@example.com</td>
+                                            <td><span class="badge badge-warning">Interview</span></td>
+                                            <td>2024-01-12</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-edit-line"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #fef3c7;">
+                                                        <i class="ri-user-line" style="color: #f59e0b;"></i>
+                                                    </div>
+                                                    <span>Carol Williams</span>
+                                                </div>
+                                            </td>
+                                            <td>UX Designer</td>
+                                            <td>carol@example.com</td>
+                                            <td><span class="badge badge-success">Hired</span></td>
+                                            <td>2024-01-08</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-edit-line"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== RECRUITMENT MANAGEMENT ==================== -->
+                    <div class="page" id="page-recruitment-management">
+                        <div class="page-header">
+                            <div>
+                                <h1 class="page-title-lg">Recruitment Management</h1>
+                                <p class="page-subtitle">Manage job postings and recruitment campaigns</p>
+                            </div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                    <i class="ri-checkbox-circle-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">18</div>
+                                    <div class="stat-label">Active Jobs</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 20%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+                                    <i class="ri-applicant-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">842</div>
+                                    <div class="stat-label">Total Applicants</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 32%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                                    <i class="ri-hand-heart-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">35.1</div>
+                                    <div class="stat-label">Avg Days to Hire</div>
+                                </div>
+                                <div class="stat-change negative"><i class="ri-arrow-down-line"></i> 4%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                    <i class="ri-draft-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">6</div>
+                                    <div class="stat-label">Draft Jobs</div>
+                                </div>
+                                <div class="stat-change neutral"><i class="ri-subtract-line"></i> 0%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">
+                                    <i class="ri-percent-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">78%</div>
+                                    <div class="stat-label">Offer Acceptance</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 5%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                                    <i class="ri-money-cny-circle-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">₱2.1M</div>
+                                    <div class="stat-label">Cost per Hire</div>
+                                </div>
+                                <div class="stat-change negative"><i class="ri-arrow-down-line"></i> 8%</div>
+                            </div>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Job Postings by Month</h3>
+                                        <p class="card-subtitle">Recruitment activity over time</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <div class="chart-bars" id="jobsChart">
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">5</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #60a5fa, #2563eb);" data-height="50" data-month="Jan"></div>
+                                                <span class="chart-label">Jan</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">8</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #34d399, #10b981);" data-height="80" data-month="Feb"></div>
+                                                <span class="chart-label">Feb</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">3</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #fbbf24, #f59e0b);" data-height="30" data-month="Mar"></div>
+                                                <span class="chart-label">Mar</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">10</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #a78bfa, #8b5cf6);" data-height="100" data-month="Apr"></div>
+                                                <span class="chart-label">Apr</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">6</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #f472b6, #ec4899);" data-height="60" data-month="May"></div>
+                                                <span class="chart-label">May</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">9</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #22d3ee, #06b6d4);" data-height="90" data-month="Jun"></div>
+                                                <span class="chart-label">Jun</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Time to Hire Funnel</h3>
+                                        <p class="card-subtitle">Average days per stage</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="funnel-chart">
+                                        <div class="funnel-stage hover-item" style="width: 100%; background: linear-gradient(90deg, #2563eb, #3b82f6);">
+                                            <div class="funnel-label">Application</div>
+                                            <div class="funnel-value">1 day</div>
+                                        </div>
+                                        <div class="funnel-stage hover-item" style="width: 85%; background: linear-gradient(90deg, #8b5cf6, #a78bfa);">
+                                            <div class="funnel-label">Screening</div>
+                                            <div class="funnel-value">4 days</div>
+                                        </div>
+                                        <div class="funnel-stage hover-item" style="width: 70%; background: linear-gradient(90deg, #10b981, #34d399);">
+                                            <div class="funnel-label">Interview</div>
+                                            <div class="funnel-value">12 days</div>
+                                        </div>
+                                        <div class="funnel-stage hover-item" style="width: 55%; background: linear-gradient(90deg, #f59e0b, #fbbf24);">
+                                            <div class="funnel-label">Offer</div>
+                                            <div class="funnel-value">7 days</div>
+                                        </div>
+                                        <div class="funnel-stage hover-item" style="width: 40%; background: linear-gradient(90deg, #ec4899, #f472b6);">
+                                            <div class="funnel-label">Hired</div>
+                                            <div class="funnel-value">10 days</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="page-toolbar">
+                            <div class="toolbar-left">
+                                <div class="search-box">
+                                    <i class="ri-search-line"></i>
+                                    <input type="text" placeholder="Search jobs...">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary"><i class="ri-add-line"></i> Post New Job</button>
+                        </div>
+                        <div class="jobs-grid">
+                            <div class="job-card hover-card">
+                                <div class="job-header">
+                                    <div class="job-icon" style="background: #dbeafe;">
+                                        <i class="ri-code-s-slash-line" style="color: #2563eb;"></i>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                                <h4 class="job-title">Senior Frontend Developer</h4>
+                                <p class="job-department">Engineering</p>
+                                <div class="job-meta">
+                                    <span><i class="ri-map-pin-line"></i> Remote</span>
+                                    <span><i class="ri-time-line"></i> Full-time</span>
+                                </div>
+                                <div class="job-footer">
+                                    <span class="job-applicants">24 applicants</span>
+                                    <button class="btn btn-sm btn-outline">View</button>
+                                </div>
+                            </div>
+                            <div class="job-card hover-card">
+                                <div class="job-header">
+                                    <div class="job-icon" style="background: #d1fae5;">
+                                        <i class="ri-line-chart-line" style="color: #10b981;"></i>
+                                    </div>
+                                    <span class="badge badge-success">Active</span>
+                                </div>
+                                <h4 class="job-title">Product Manager</h4>
+                                <p class="job-department">Product</p>
+                                <div class="job-meta">
+                                    <span><i class="ri-map-pin-line"></i> New York</span>
+                                    <span><i class="ri-time-line"></i> Full-time</span>
+                                </div>
+                                <div class="job-footer">
+                                    <span class="job-applicants">18 applicants</span>
+                                    <button class="btn btn-sm btn-outline">View</button>
+                                </div>
+                            </div>
+                            <div class="job-card hover-card">
+                                <div class="job-header">
+                                    <div class="job-icon" style="background: #fef3c7;">
+                                        <i class="ri-palette-line" style="color: #f59e0b;"></i>
+                                    </div>
+                                    <span class="badge badge-warning">Draft</span>
+                                </div>
+                                <h4 class="job-title">UX Designer</h4>
+                                <p class="job-department">Design</p>
+                                <div class="job-meta">
+                                    <span><i class="ri-map-pin-line"></i> San Francisco</span>
+                                    <span><i class="ri-time-line"></i> Full-time</span>
+                                </div>
+                                <div class="job-footer">
+                                    <span class="job-applicants">0 applicants</span>
+                                    <button class="btn btn-sm btn-outline">Edit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== NEW HIRE ONBOARDING ==================== -->
+                    <div class="page" id="page-new-hire-onboarding">
+                        <div class="page-header">
+                            <div>
+                                <h1 class="page-title-lg">New Hire Onboarding</h1>
+                                <p class="page-subtitle">Seamlessly integrate new team members</p>
+                            </div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                                    <i class="ri-user-follow-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">18</div>
+                                    <div class="stat-label">Currently Onboarding</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 30%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                    <i class="ri-sparkling-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">64</div>
+                                    <div class="stat-label">Completed Q2</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 45%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                                    <i class="ri-task-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">89%</div>
+                                    <div class="stat-label">Avg Completion</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 3%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                    <i class="ri-time-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">14</div>
+                                    <div class="stat-label">Avg Days to Complete</div>
+                                </div>
+                                <div class="stat-change negative"><i class="ri-arrow-down-line"></i> 2d</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                                    <i class="ri-user-smile-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">96%</div>
+                                    <div class="stat-label">Satisfaction</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 2%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                                    <i class="ri-alarm-warning-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">3</div>
+                                    <div class="stat-label">Stalled Onboardings</div>
+                                </div>
+                                <div class="stat-change negative"><i class="ri-arrow-up-line"></i> 1</div>
+                            </div>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Onboarding Completion by Department</h3>
+                                        <p class="card-subtitle">Average progress per team</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <div class="chart-bars horizontal-chart" id="onboardingDeptChart">
+                                            <div class="horizontal-bar">
+                                                <div class="h-bar-label">Engineering</div>
+                                                <div class="h-bar-track">
+                                                    <div class="h-bar-fill horizontal-animated" style="width: 0%; background: linear-gradient(90deg, #60a5fa, #2563eb);" data-width="92"></div>
+                                                </div>
+                                                <div class="h-bar-value">92%</div>
+                                            </div>
+                                            <div class="horizontal-bar">
+                                                <div class="h-bar-label">Product</div>
+                                                <div class="h-bar-track">
+                                                    <div class="h-bar-fill horizontal-animated" style="width: 0%; background: linear-gradient(90deg, #34d399, #10b981);" data-width="88"></div>
+                                                </div>
+                                                <div class="h-bar-value">88%</div>
+                                            </div>
+                                            <div class="horizontal-bar">
+                                                <div class="h-bar-label">Design</div>
+                                                <div class="h-bar-track">
+                                                    <div class="h-bar-fill horizontal-animated" style="width: 0%; background: linear-gradient(90deg, #fbbf24, #f59e0b);" data-width="85"></div>
+                                                </div>
+                                                <div class="h-bar-value">85%</div>
+                                            </div>
+                                            <div class="horizontal-bar">
+                                                <div class="h-bar-label">Marketing</div>
+                                                <div class="h-bar-track">
+                                                    <div class="h-bar-fill horizontal-animated" style="width: 0%; background: linear-gradient(90deg, #a78bfa, #8b5cf6);" data-width="90"></div>
+                                                </div>
+                                                <div class="h-bar-value">90%</div>
+                                            </div>
+                                            <div class="horizontal-bar">
+                                                <div class="h-bar-label">HR</div>
+                                                <div class="h-bar-track">
+                                                    <div class="h-bar-fill horizontal-animated" style="width: 0%; background: linear-gradient(90deg, #f472b6, #ec4899);" data-width="95"></div>
+                                                </div>
+                                                <div class="h-bar-value">95%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Task Completion Status</h3>
+                                        <p class="card-subtitle">Breakdown of onboarding tasks</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="donut-chart" id="onboardingDonut">
+                                        <div class="donut-segment"></div>
+                                        <div class="donut-center">
+                                            <div class="donut-center-value">89%</div>
+                                            <div class="donut-center-label">Completed</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #10b981;"></span>
+                                            <span class="legend-label">Completed</span>
+                                            <span class="legend-count">412</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #f59e0b;"></span>
+                                            <span class="legend-label">In Progress</span>
+                                            <span class="legend-count">38</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #ef4444;"></span>
+                                            <span class="legend-label">Overdue</span>
+                                            <span class="legend-count">12</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="page-toolbar">
+                            <div class="toolbar-left">
+                                <select class="form-select">
+                                    <option>All Status</option>
+                                    <option>In Progress</option>
+                                    <option>Completed</option>
+                                    <option>Pending</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary"><i class="ri-add-line"></i> Start Onboarding</button>
+                        </div>
+                        <div class="onboarding-grid">
+                            <div class="onboarding-card hover-card">
+                                <div class="onboard-header">
+                                    <div class="onboard-avatar" style="background: #dbeafe;">
+                                        <i class="ri-user-line" style="color: #2563eb;"></i>
+                                    </div>
+                                    <span class="badge badge-warning">In Progress</span>
+                                </div>
+                                <h4 class="onboard-name">David Brown</h4>
+                                <p class="onboard-role">Backend Engineer</p>
+                                <p class="onboard-date">Start Date: 2024-02-01</p>
+                                <div class="progress-container">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill animated-progress" style="width: 0%;" data-width="75"></div>
+                                    </div>
+                                    <span class="progress-text">75%</span>
+                                </div>
+                                <div class="onboard-tasks">
+                                    <div class="task-item completed"><i class="ri-checkbox-circle-fill"></i> <span>Sign Offer Letter</span></div>
+                                    <div class="task-item completed"><i class="ri-checkbox-circle-fill"></i> <span>Complete Tax Forms</span></div>
+                                    <div class="task-item completed"><i class="ri-checkbox-circle-fill"></i> <span>Set Up Email</span></div>
+                                    <div class="task-item"><i class="ri-checkbox-blank-circle-line"></i> <span>IT Equipment</span></div>
+                                    <div class="task-item"><i class="ri-checkbox-blank-circle-line"></i> <span>Team Introduction</span></div>
+                                </div>
+                                <button class="btn btn-primary btn-full">View Details</button>
+                            </div>
+                            <div class="onboarding-card hover-card">
+                                <div class="onboard-header">
+                                    <div class="onboard-avatar" style="background: #d1fae5;">
+                                        <i class="ri-user-line" style="color: #10b981;"></i>
+                                    </div>
+                                    <span class="badge badge-warning">In Progress</span>
+                                </div>
+                                <h4 class="onboard-name">Eva Martinez</h4>
+                                <p class="onboard-role">Marketing Specialist</p>
+                                <p class="onboard-date">Start Date: 2024-02-05</p>
+                                <div class="progress-container">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill animated-progress" style="width: 0%;" data-width="45"></div>
+                                    </div>
+                                    <span class="progress-text">45%</span>
+                                </div>
+                                <div class="onboard-tasks">
+                                    <div class="task-item completed"><i class="ri-checkbox-circle-fill"></i> <span>Sign Offer Letter</span></div>
+                                    <div class="task-item completed"><i class="ri-checkbox-circle-fill"></i> <span>Complete Tax Forms</span></div>
+                                    <div class="task-item"><i class="ri-checkbox-blank-circle-line"></i> <span>Set Up Email</span></div>
+                                    <div class="task-item"><i class="ri-checkbox-blank-circle-line"></i> <span>IT Equipment</span></div>
+                                    <div class="task-item"><i class="ri-checkbox-blank-circle-line"></i> <span>Team Introduction</span></div>
+                                </div>
+                                <button class="btn btn-primary btn-full">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== EMPLOYEE DIRECTORY (CORE HCM) ==================== -->
+                    <div class="page" id="page-employee-directory">
+                        <div class="page-header">
+                            <div>
+                                <h1 class="page-title-lg">Core HCM - Employee Directory</h1>
+                                <p class="page-subtitle">Complete workforce directory and organization</p>
+                            </div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+                                    <i class="ri-team-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">342</div>
+                                    <div class="stat-label">Total Employees</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 8%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                    <i class="ri-user-star-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">318</div>
+                                    <div class="stat-label">Active</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 7%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                    <i class="ri-logout-circle-r-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">24</div>
+                                    <div class="stat-label">On Leave</div>
+                                </div>
+                                <div class="stat-change neutral"><i class="ri-subtract-line"></i> 0%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                                    <i class="ri-building-4-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Departments</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 1</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">
+                                    <i class="ri-male-line"></i>
+                                    <i class="ri-female-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">58 / 42</div>
+                                    <div class="stat-label">Male / Female %</div>
+                                </div>
+                                <div class="stat-change neutral"><i class="ri-subtract-line"></i> Balanced</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                                    <i class="ri-calendar-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">4.2 yrs</div>
+                                    <div class="stat-label">Avg Tenure</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 0.3</div>
+                            </div>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Headcount by Department</h3>
+                                        <p class="card-subtitle">Workforce distribution</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <div class="chart-bars" id="headcountChart">
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">137</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #60a5fa, #2563eb);" data-height="100"></div>
+                                                <span class="chart-label">Eng</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">86</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #34d399, #10b981);" data-height="63"></div>
+                                                <span class="chart-label">Prod</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">68</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #fbbf24, #f59e0b);" data-height="50"></div>
+                                                <span class="chart-label">Design</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">51</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #a78bfa, #8b5cf6);" data-height="38"></div>
+                                                <span class="chart-label">Mktg</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Employee Age Demographics</h3>
+                                        <p class="card-subtitle">Workforce age distribution</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="donut-chart" id="ageDonut">
+                                        <div class="donut-segment"></div>
+                                        <div class="donut-center">
+                                            <div class="donut-center-value">342</div>
+                                            <div class="donut-center-label">Employees</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #60a5fa;"></span>
+                                            <span class="legend-label">20-29</span>
+                                            <span class="legend-count">35%</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #34d399;"></span>
+                                            <span class="legend-label">30-39</span>
+                                            <span class="legend-count">40%</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #fbbf24;"></span>
+                                            <span class="legend-label">40-49</span>
+                                            <span class="legend-count">18%</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #a78bfa;"></span>
+                                            <span class="legend-label">50+</span>
+                                            <span class="legend-count">7%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="page-toolbar">
+                            <div class="toolbar-left">
+                                <div class="search-box">
+                                    <i class="ri-search-line"></i>
+                                    <input type="text" placeholder="Search employees...">
+                                </div>
+                                <select class="form-select">
+                                    <option>All Departments</option>
+                                    <option>Engineering</option>
+                                    <option>Product</option>
+                                    <option>Design</option>
+                                    <option>Marketing</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary"><i class="ri-add-line"></i> Add Employee</button>
+                        </div>
+                        <div class="card hover-card">
+                            <div class="card-body no-padding">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Employee</th>
+                                            <th>Position</th>
+                                            <th>Department</th>
+                                            <th>Email</th>
+                                            <th>Join Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #dbeafe;">
+                                                        <i class="ri-user-line" style="color: #2563eb;"></i>
+                                                    </div>
+                                                    <span>John Smith</span>
+                                                </div>
+                                            </td>
+                                            <td>Senior Engineer</td>
+                                            <td>Engineering</td>
+                                            <td>john@company.com</td>
+                                            <td>2022-03-15</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-edit-line"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #d1fae5;">
+                                                        <i class="ri-user-line" style="color: #10b981;"></i>
+                                                    </div>
+                                                    <span>Sarah Johnson</span>
+                                                </div>
+                                            </td>
+                                            <td>Product Lead</td>
+                                            <td>Product</td>
+                                            <td>sarah@company.com</td>
+                                            <td>2021-08-22</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-edit-line"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #fef3c7;">
+                                                        <i class="ri-user-line" style="color: #f59e0b;"></i>
+                                                    </div>
+                                                    <span>Mike Wilson</span>
+                                                </div>
+                                            </td>
+                                            <td>UX Director</td>
+                                            <td>Design</td>
+                                            <td>mike@company.com</td>
+                                            <td>2020-11-10</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-edit-line"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== EMPLOYEE SELF-SERVICE ==================== -->
+                    <div class="page" id="page-employee-self-service">
+                        <div class="page-header">
+                            <div>
+                                <h1 class="page-title-lg">Employee Self-Service (ESS)</h1>
+                                <p class="page-subtitle">Personal employee dashboard and self-management tools</p>
+                            </div>
+                        </div>
+                        <div class="profile-container">
+                            <div class="profile-sidebar hover-card">
+                                <div class="profile-avatar" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+                                    <i class="ri-user-3-fill" style="color: white;"></i>
+                                </div>
+                                <h3 class="profile-name">John Doe</h3>
+                                <div class="profile-role">HR Manager</div>
+                                <div class="profile-department">Human Resources · ID: EMP-00123</div>
+                                <div class="profile-stats">
+                                    <div class="profile-stat">
+                                        <div class="stat-num" style="color: #10b981;">5</div>
+                                        <div class="stat-label">Years</div>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <div class="stat-num" style="color: #f59e0b;">15</div>
+                                        <div class="stat-label">PTO Days</div>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <div class="stat-num" style="color: #8b5cf6;">12</div>
+                                        <div class="stat-label">Sick Lv</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="profile-content">
+                                <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 1.5rem;">
+                                    <div class="stat-card hover-card">
+                                        <div class="stat-icon" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+                                            <i class="ri-wallet-3-line"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">₱48,500</div>
+                                            <div class="stat-label">Last Salary</div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-card hover-card">
+                                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                            <i class="ri-calendar-check-line"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">96%</div>
+                                            <div class="stat-label">Attendance</div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-card hover-card">
+                                        <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                                            <i class="ri-medal-line"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">3</div>
+                                            <div class="stat-label">Certifications</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card hover-card">
+                                    <div class="card-header">
+                                        <h3 class="card-title">Leave Balance Summary</h3>
+                                        <button class="btn btn-sm btn-outline">View History</button>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="leave-bars">
+                                            <div class="leave-item hover-item">
+                                                <div class="leave-label">
+                                                    <i class="ri-sun-line" style="color: #f59e0b;"></i> Vacation Leave
+                                                </div>
+                                                <div class="progress-container">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill animated-progress" style="width: 0%; background: linear-gradient(90deg, #f59e0b, #fbbf24);" data-width="60"></div>
+                                                    </div>
+                                                    <span class="progress-text">15 / 25</span>
+                                                </div>
+                                            </div>
+                                            <div class="leave-item hover-item">
+                                                <div class="leave-label">
+                                                    <i class="ri-empathize-line" style="color: #ef4444;"></i> Sick Leave
+                                                </div>
+                                                <div class="progress-container">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill animated-progress" style="width: 0%; background: linear-gradient(90deg, #ef4444, #f87171);" data-width="25"></div>
+                                                    </div>
+                                                    <span class="progress-text">3 / 12</span>
+                                                </div>
+                                            </div>
+                                            <div class="leave-item hover-item">
+                                                <div class="leave-label">
+                                                    <i class="ri-character-recognition-line" style="color: #8b5cf6;"></i> Personal Leave
+                                                </div>
+                                                <div class="progress-container">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill animated-progress" style="width: 0%; background: linear-gradient(90deg, #8b5cf6, #a78bfa);" data-width="83"></div>
+                                                    </div>
+                                                    <span class="progress-text">5 / 6</span>
+                                                </div>
+                                            </div>
+                                            <div class="leave-item hover-item">
+                                                <div class="leave-label">
+                                                    <i class="ri-mother-line" style="color: #ec4899;"></i> Maternity/Paternity
+                                                </div>
+                                                <div class="progress-container">
+                                                    <div class="progress-bar">
+                                                        <div class="progress-fill animated-progress" style="width: 0%; background: linear-gradient(90deg, #ec4899, #f472b6);" data-width="0"></div>
+                                                    </div>
+                                                    <span class="progress-text">0 / 60</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card hover-card">
+                                    <div class="card-header">
+                                        <h3 class="card-title">Quick Actions</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="quick-actions">
+                                            <button class="action-btn hover-card">
+                                                <i class="ri-calendar-line"></i>
+                                                <span>Request PTO</span>
+                                            </button>
+                                            <button class="action-btn hover-card">
+                                                <i class="ri-file-list-line"></i>
+                                                <span>View Payslips</span>
+                                            </button>
+                                            <button class="action-btn hover-card">
+                                                <i class="ri-medal-line"></i>
+                                                <span>Benefits</span>
+                                            </button>
+                                            <button class="action-btn hover-card">
+                                                <i class="ri-book-open-line"></i>
+                                                <span>Training</span>
+                                            </button>
+                                            <button class="action-btn hover-card">
+                                                <i class="ri-time-line"></i>
+                                                <span>Timesheet</span>
+                                            </button>
+                                            <button class="action-btn hover-card">
+                                                <i class="ri-receipt-2-line"></i>
+                                                <span>Reimbursement</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== EMPLOYEE RECORDS ==================== -->
+                    <div class="page" id="page-employee-records">
+                        <div class="page-header">
+                            <div>
+                                <h1 class="page-title-lg">Employee Records Management</h1>
+                                <p class="page-subtitle">Secure document storage and records tracking</p>
+                            </div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+                                    <i class="ri-file-list-3-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">2,847</div>
+                                    <div class="stat-label">Total Documents</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 12%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                    <i class="ri-file-pdf-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">892</div>
+                                    <div class="stat-label">Contracts</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 8%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                    <i class="ri-currency-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">684</div>
+                                    <div class="stat-label">Tax Documents</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 22%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                                    <i class="ri-medal-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">436</div>
+                                    <div class="stat-label">Certifications</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 15%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                                    <i class="ri-star-s-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">512</div>
+                                    <div class="stat-label">Performance Rev.</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 28%</div>
+                            </div>
+                            <div class="stat-card hover-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">
+                                    <i class="ri-folder-warning-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">23</div>
+                                    <div class="stat-label">Expiring Soon</div>
+                                </div>
+                                <div class="stat-change positive"><i class="ri-arrow-up-line"></i> 5</div>
+                            </div>
+                        </div>
+                        <div class="analytics-grid">
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Document Type Distribution</h3>
+                                        <p class="card-subtitle">Records by category</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="donut-chart" id="documentDonut">
+                                        <div class="donut-segment"></div>
+                                        <div class="donut-center">
+                                            <div class="donut-center-value">2.8K</div>
+                                            <div class="donut-center-label">Records</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #2563eb;"></span>
+                                            <span class="legend-label">Contracts</span>
+                                            <span class="legend-count">31%</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #f59e0b;"></span>
+                                            <span class="legend-label">Tax Docs</span>
+                                            <span class="legend-count">24%</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #06b6d4;"></span>
+                                            <span class="legend-label">Performance</span>
+                                            <span class="legend-count">18%</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #8b5cf6;"></span>
+                                            <span class="legend-label">Certs</span>
+                                            <span class="legend-count">15%</span>
+                                        </div>
+                                        <div class="legend-item hover-item">
+                                            <span class="legend-dot" style="background: #10b981;"></span>
+                                            <span class="legend-label">Other</span>
+                                            <span class="legend-count">12%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card analytics-card hover-card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3 class="card-title">Documents Uploaded (Monthly)</h3>
+                                        <p class="card-subtitle">New records added per month</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <div class="chart-bars" id="docsChart">
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">186</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #60a5fa, #2563eb);" data-height="65"></div>
+                                                <span class="chart-label">Jan</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">245</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #34d399, #10b981);" data-height="85"></div>
+                                                <span class="chart-label">Feb</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">178</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #fbbf24, #f59e0b);" data-height="62"></div>
+                                                <span class="chart-label">Mar</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">289</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #a78bfa, #8b5cf6);" data-height="100"></div>
+                                                <span class="chart-label">Apr</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">215</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #f472b6, #ec4899);" data-height="75"></div>
+                                                <span class="chart-label">May</span>
+                                            </div>
+                                            <div class="chart-bar">
+                                                <div class="chart-bar-value">267</div>
+                                                <div class="chart-bar-fill" style="height: 0%; background: linear-gradient(180deg, #22d3ee, #06b6d4);" data-height="93"></div>
+                                                <span class="chart-label">Jun</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="page-toolbar">
+                            <div class="toolbar-left">
+                                <div class="search-box">
+                                    <i class="ri-search-line"></i>
+                                    <input type="text" placeholder="Search documents...">
+                                </div>
+                                <select class="form-select">
+                                    <option>All Types</option>
+                                    <option>Contracts</option>
+                                    <option>Tax Documents</option>
+                                    <option>Performance</option>
+                                    <option>Certifications</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary"><i class="ri-upload-cloud-line"></i> Upload Document</button>
+                        </div>
+                        <div class="card hover-card">
+                            <div class="card-body no-padding">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Document Name</th>
+                                            <th>Employee</th>
+                                            <th>Type</th>
+                                            <th>Upload Date</th>
+                                            <th>Size</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #fef3c7;">
+                                                        <i class="ri-file-text-line" style="color: #f59e0b;"></i>
+                                                    </div>
+                                                    <span>Employment Contract - John Doe.pdf</span>
+                                                </div>
+                                            </td>
+                                            <td>John Doe</td>
+                                            <td><span class="badge badge-info">Contract</span></td>
+                                            <td>2024-01-10</td>
+                                            <td>245 KB</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-download-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #d1fae5;">
+                                                        <i class="ri-file-text-line" style="color: #10b981;"></i>
+                                                    </div>
+                                                    <span>W-4 Form - Sarah Johnson.pdf</span>
+                                                </div>
+                                            </td>
+                                            <td>Sarah Johnson</td>
+                                            <td><span class="badge badge-success">Tax</span></td>
+                                            <td>2024-01-08</td>
+                                            <td>128 KB</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-download-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover-row">
+                                            <td>
+                                                <div class="table-cell-flex">
+                                                    <div class="cell-avatar" style="background: #dbeafe;">
+                                                        <i class="ri-file-text-line" style="color: #2563eb;"></i>
+                                                    </div>
+                                                    <span>Performance Review Q4 2023 - Mike Wilson.pdf</span>
+                                                </div>
+                                            </td>
+                                            <td>Mike Wilson</td>
+                                            <td><span class="badge badge-warning">Performance</span></td>
+                                            <td>2024-01-05</td>
+                                            <td>312 KB</td>
+                                            <td>
+                                                <button class="table-action-btn"><i class="ri-download-line"></i></button>
+                                                <button class="table-action-btn"><i class="ri-eye-line"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== REST OF MODULES (SIMPLIFIED EMPTY STATES AS PLACEHOLDERS) ==================== -->
+                    <div class="page" id="page-citizen-directory">
+                        <div class="empty-state">
+                            <i class="ri-book-2-line"></i>
+                            <h2>Citizen Directory</h2>
+                            <p>Content area for Citizen Directory management.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-citizen-account">
+                        <div class="empty-state">
+                            <i class="ri-wallet-3-line"></i>
+                            <h2>Citizen Account</h2>
+                            <p>Content area for Citizen Account management.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-user-list">
+                        <div class="empty-state">
+                            <i class="ri-team-line"></i>
+                            <h2>User List</h2>
+                            <p>System user management.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-user-roles">
+                        <div class="empty-state">
+                            <i class="ri-shield-user-line"></i>
+                            <h2>User Roles</h2>
+                            <p>Manage user roles and access levels.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-roles-list">
+                        <div class="empty-state">
+                            <i class="ri-lock-line"></i>
+                            <h2>Roles List</h2>
+                            <p>List of system roles.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-permissions-matrix">
+                        <div class="empty-state">
+                            <i class="ri-settings-3-line"></i>
+                            <h2>Permissions Matrix</h2>
+                            <p>Configure role permissions.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-departments">
+                        <div class="empty-state">
+                            <i class="ri-office-line"></i>
+                            <h2>Departments</h2>
+                            <p>Department management.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-positions">
+                        <div class="empty-state">
+                            <i class="ri-briefcase-line"></i>
+                            <h2>Positions</h2>
+                            <p>Position management.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-scholarship-programs">
+                        <div class="empty-state">
+                            <i class="ri-award-line"></i>
+                            <h2>Scholarship Programs</h2>
+                            <p>Scholarship program management.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-education-records">
+                        <div class="empty-state">
+                            <i class="ri-file-list-3-line"></i>
+                            <h2>Education Records</h2>
+                            <p>Citizen education records.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-activity-logs">
+                        <div class="empty-state">
+                            <i class="ri-time-line"></i>
+                            <h2>Activity Logs</h2>
+                            <p>System user activity logs.</p>
+                        </div>
+                    </div>
+                    <div class="page" id="page-system-logs">
+                        <div class="empty-state">
+                            <i class="ri-server-line"></i>
+                            <h2>System Logs</h2>
+                            <p>System-level logs and events.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
